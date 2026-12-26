@@ -4405,8 +4405,8 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
   </head>
   <body>
     <div id="root"></div>
-  <div id="songbtn" style="position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:10;background:rgba(255,105,180,.18);color:#ffd7ec;border:1px solid rgba(255,150,200,.5);padding:10px 22px;border-radius:999px;font-family:sans-serif;font-size:15px;cursor:pointer;backdrop-filter:blur(6px)">&#127925; Tap for song &mdash; Khat</div>
-<div id="songwrap" style="display:none;position:fixed;bottom:16px;right:16px;z-index:10;width:200px;height:113px;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.6)"></div>
-<script>document.getElementById('songbtn').addEventListener('click',function(){var w=document.getElementById('songwrap');w.style.display='block';w.innerHTML='<iframe width="200" height="113" src="https://www.youtube.com/embed/LUgpPmj6nR8?autoplay=1&rel=0" title="Khat - Navjot Ahuja" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';this.style.display='none';});</script>
+  <div id="tapmsg" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;color:#ffd7ec;font-family:sans-serif;font-size:14px;opacity:.85;pointer-events:none">&#127925; tap anywhere</div>
+<div id="songwrap" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;right:0;overflow:hidden"></div>
+<script>(function(){var started=false;function start(){if(started)return;started=true;document.getElementById('songwrap').innerHTML='<iframe width="1" height="1" src="https://www.youtube.com/embed/LUgpPmj6nR8?autoplay=1&rel=0&loop=1&playlist=LUgpPmj6nR8" title="Khat" frameborder="0" allow="autoplay; encrypted-media"></iframe>';var m=document.getElementById('tapmsg');if(m)m.style.display='none';}document.addEventListener('pointerdown',start,{once:true});document.addEventListener('touchstart',start,{once:true});document.addEventListener('keydown',start,{once:true});})();</script>
 </body>
 </html>
