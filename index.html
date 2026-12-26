@@ -4405,9 +4405,9 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
   </head>
   <body>
     <div id="root"></div>
-  <div id="tapmsg" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;color:#ffd7ec;font-family:sans-serif;font-size:15px;background:rgba(255,105,180,.18);border:1px solid rgba(255,150,200,.5);padding:10px 22px;border-radius:999px;pointer-events:none">&#127925; tap anywhere for song</div>
-<div id="ytplayer" style="position:fixed;bottom:14px;right:14px;z-index:9;width:160px;height:90px;border-radius:10px;overflow:hidden;opacity:.92"></div>
-<script src="https://www.youtube.com/iframe_api"></script>
-<script>(function(){var player,ready=false,started=false;window.onYouTubeIframeAPIReady=function(){player=new YT.Player('ytplayer',{width:'160',height:'90',videoId:'LUgpPmj6nR8',playerVars:{rel:0,loop:1,playlist:'LUgpPmj6nR8',playsinline:1},events:{onReady:function(){ready=true;if(started)player.playVideo();}}});};function start(){if(started)return;started=true;var m=document.getElementById('tapmsg');if(m)m.style.display='none';if(ready&&player)player.playVideo();}document.addEventListener('pointerdown',start);document.addEventListener('touchstart',start);})();</script>
+  <script>(function(){var player,ready=false,started=false;window.onYouTubeIframeAPIReady=function(){player=new YT.Player('ytplayer',{width:'160',height:'90',videoId:'LUgpPmj6nR8',playerVars:{rel:0,loop:1,playlist:'LUgpPmj6nR8',playsinline:1},events:{onReady:function(){ready=true;if(started)player.playVideo();}}});};function start(){if(started)return;started=true;var m=document.getElementById('tapmsg');if(m)m.style.display='none';if(ready&&player)player.playVideo();}document.addEventListener('pointerdown',start);document.addEventListener('touchstart',start);})();</script>
+<div id="tapmsg" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;color:#ffd7ec;font-family:sans-serif;font-size:15px;background:rgba(255,105,180,.18);border:1px solid rgba(255,150,200,.5);padding:10px 22px;border-radius:999px;pointer-events:none">&#127925; tap anywhere for song</div>
+<audio id="song" src="khat.mp3" preload="auto" loop></audio>
+<script>(function(){var a=document.getElementById('song'),started=false;function start(){if(started)return;started=true;try{a.currentTime=20;}catch(e){}a.play();var m=document.getElementById('tapmsg');if(m)m.style.display='none';}document.addEventListener('pointerdown',start);document.addEventListener('touchstart',start);})();</script>
 </body>
 </html>
